@@ -11,11 +11,11 @@ Utilizar o comando:<br>`python3 format_json.py`<br>
 ## Ex03
 Utilizar os comandos:<br>
 `python3 response.py https://www.google.com`<br>
-200 OK
+200 OK<br>
 `python3 response.py https://42.fr/unknown`<br>
-404 Not Found
+404 Not Found<br>
 `python3 response.py https://invalidaddress`<br>
-Error: ConnectError
+Error: ConnectError<br>
 
 ## Ex04
 Para executar o pytest:<br>
@@ -32,18 +32,45 @@ Para executar a aplicação:<br>
 Para executar o pytest:<br>
 `pytest . -v'`<br><br>
 Para executar a aplicação:<br>
-`uvicorn api:app`<br>
+`uvicorn api:app`<br><br>
 Testar os endpoint via http://127.0.0.1:8000/docs<br>
-GET /: Retorne 200 OK com uma mensagem como<br>
-{
-"message": "Bem-vindo à minha API!"
-}
-POST /: Se houverem dados json no corpo, retorne código 201.<br
-POST /: Se não houverem dados ou não estiverem em um formato json válido,
-retorne o código 400.<br
-GET /info: Deve retornar o código 200, retornando um json com a hora atual e
-informações da versão do python sendo utilizada:<br
-{
-"now": "2025-05-17 17:04:43.984735"
-"version": "3.13.3 (main, Apr 8 2025, 13:54:08) [Clang 16.0.0 (clang-1600.0.26.6)]"
-}
+GET /<br>
+Retorna 200 OK com uma mensagem como<br>
+"message": "Bem-vindo à minha API!"<br><br>
+Abra outro terminal e digite:<br>
+curl -X 'GET' \
+  'http://127.0.0.1:8000/' \
+  -H 'accept: application/json'<br><br>
+Resultado esperado:<br>
+{"message":"Bem-vindo à minha API!"}<br>
+
+POST /<br>
+ Se houverem dados json no corpo, retorne código 201.<br><br>
+No outro terminal digite:<br>
+curl -X 'POST' \
+    'http://127.0.0.1:8000/' \
+    -H 'accept: application/json' \
+    -d '{"teste":"teste"}'
+<br><br>
+Resultado esperado no primeiro terminal:<br>
+POST / HTTP/1.1" 201 Created<br>
+
+
+POST /<br>
+ Se não houverem dados ou não estiverem em um formato json válido, retorne o código 400.<br><br>
+No outro terminal digite:<br>
+curl -X 'POST' \
+  'http://127.0.0.1:8000/' \
+  -H 'accept: application/json' \
+  -d ''<br><br>
+Resultado esperado:<br>
+{"detail":"Invalid or empty JSON body"}<br>
+
+GET /info<br>
+ Deve retornar o código 200, retornando um json com a hora atual e informações da versão do python sendo utilizada:<br><br>
+Resultado esperado:<br>
+{<br>
+"now": "2025-05-17 17:04:43.984735"<br>
+"version": "3.13.3 (main, Apr 8 2025, 13:54:08) [Clang 16.0.0 (clang-1600.0.26.6)]"<br>
+}<br><br>
+

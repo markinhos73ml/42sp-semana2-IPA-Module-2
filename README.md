@@ -19,7 +19,7 @@ Error: ConnectError<br>
 
 ## Ex04
 Para executar o pytest:<br>
-`pytest . -v'`<br><br>
+`pytest . -v`<br><br>
 Para executar a aplicação:<br>
 `uvicorn converter:app --reload --reload-include 'static/*.html'`<br>
 1. Abra o navegador na URL http://127.0.0.1:8000/ e realize algumas conversões.<br>
@@ -30,7 +30,7 @@ Para executar a aplicação:<br>
 
 ## Ex05
 Para executar o pytest:<br>
-`pytest . -v'`<br><br>
+`pytest . -v`<br><br>
 Para executar a aplicação:<br>
 `uvicorn api:app`<br><br>
 Testar os endpoint via http://127.0.0.1:8000/docs<br>

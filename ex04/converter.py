@@ -12,6 +12,7 @@ app = FastAPI(
     description="Convert text to and from Base64.",
 )
 
+
 @app.post("/encode", response_model=dict[str, str])
 def encode_to_base64(request: dict[str, str]) -> dict[str, str]:
     text = request.get("text")
@@ -19,6 +20,7 @@ def encode_to_base64(request: dict[str, str]) -> dict[str, str]:
         raise HTTPException(status_code=422, detail="Field 'text' is required")
     encoded = base64.b64encode(text.encode()).decode()
     return {"text": encoded}
+
 
 @app.post("/decode", response_model=dict[str, str])
 def decode_to_base64(request: dict[str, str]) -> dict[str, str]:
@@ -35,6 +37,7 @@ def decode_to_base64(request: dict[str, str]) -> dict[str, str]:
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def form() -> str:
     return FORM_HTML
+
 
 # no main function has been included,
 # as the app is intended to be run with uvicorn

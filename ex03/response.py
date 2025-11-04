@@ -2,7 +2,7 @@ import httpx
 import sys
 
 
-def request(path_url:str) -> None:
+def request(path_url: str) -> None:
     """Realiza request GET para uma URL"""
     try:
         response = httpx.request("GET", url=path_url)

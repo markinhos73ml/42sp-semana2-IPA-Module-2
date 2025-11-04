@@ -17,4 +17,4 @@ project_name = data.get("name")
 first_image_url = data.get("images", [])[0] if data.get("images") else None
 
 # Exibindo o resultado
-print(f"Projeto:", project_name, ", Imagem:", first_image_url)
+print(f"Projeto: {project_name} Imagem: {first_image_url}")

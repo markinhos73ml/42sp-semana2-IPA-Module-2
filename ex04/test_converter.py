@@ -43,7 +43,7 @@ def test_decode_endpoint():
     """
     Test decoding text to Base64
     """
-    given = "SGVsbG8gV29ybGQ=" #Hello World
+    given = "SGVsbG8gV29ybGQ="  # Hello World
     expected = base64.b64decode(given.encode()).decode()
     response = client.post("/decode", json={"text": given})
     assert response.status_code == 200

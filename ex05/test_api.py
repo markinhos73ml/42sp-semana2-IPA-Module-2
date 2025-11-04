@@ -40,7 +40,9 @@ def test_post_invalid_json():
     Test post api / when send invalid json
     """
     expected = "Invalid or empty JSON body"
-    response = client.post("/", content="<msg>test</msg>", headers={"Content-Type": "application/json"})
+    response = client.post(
+        "/", content="<msg>test</msg>", headers={"Content-Type": "application/json"}
+    )
     assert response.status_code == 400
     data = response.json()
     assert data["detail"] == expected

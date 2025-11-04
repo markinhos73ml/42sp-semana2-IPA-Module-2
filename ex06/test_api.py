@@ -41,7 +41,9 @@ def test_post_invalid_json():
     Test post api / when send invalid json
     """
     expected = "Invalid or empty JSON body"
-    response = client.post("/", content="<msg>test</msg>", headers={"Content-Type": "application/json"})
+    response = client.post(
+        "/", content="<msg>test</msg>", headers={"Content-Type": "application/json"}
+    )
     assert response.status_code == 400
     data = response.json()
     assert data["detail"] == expected
@@ -51,20 +53,50 @@ def test_valid_account():
     """
     Test account creation
     """
-    response = client.post("/create", json={"name": "string","age": 0,"email": "string","balance": 0})
+    response = client.post(
+        "/create", json={"name": "string", "age": 0, "email": "string", "balance": 0}
+    )
     assert response.status_code == 201
+
 
 @pytest.mark.parametrize(
     "request_json",
     [
-        ({"name": 123,"age": 43,"email": "claramelo1982@42sp.org.br","balance": 1000.00}),
-        ({"age": "xxx","email": "claramelo1982@42sp.org.br","balance": 1000.00}),
-        ({"name": "Clara Melo","age": "xxx","email": "claramelo1982@42sp.org.br","balance": 1000.00}),
-        ({"name": "Clara Melo","email": "claramelo1982@42sp.org.br","balance": 1000.00}),
-        ({"name": "Clara Melo","age": 43,"email": 0,"balance": 1000.00}),
-        ({"name": "Clara Melo","age": 43,"balance": 1000.00}),
-        ({"name": "Clara Melo","age": 43,"email": "claramelo1982@42sp.org.br","balance": "abcd"}),
-        ({"name": "Clara Melo","age": 43,"email": "claramelo1982@42sp.org.br"})
+        (
+            {
+                "name": 123,
+                "age": 43,
+                "email": "claramelo1982@42sp.org.br",
+                "balance": 1000.00,
+            }
+        ),
+        ({"age": "xxx", "email": "claramelo1982@42sp.org.br", "balance": 1000.00}),
+        (
+            {
+                "name": "Clara Melo",
+                "age": "xxx",
+                "email": "claramelo1982@42sp.org.br",
+                "balance": 1000.00,
+            }
+        ),
+        (
+            {
+                "name": "Clara Melo",
+                "email": "claramelo1982@42sp.org.br",
+                "balance": 1000.00,
+            }
+        ),
+        ({"name": "Clara Melo", "age": 43, "email": 0, "balance": 1000.00}),
+        ({"name": "Clara Melo", "age": 43, "balance": 1000.00}),
+        (
+            {
+                "name": "Clara Melo",
+                "age": 43,
+                "email": "claramelo1982@42sp.org.br",
+                "balance": "abcd",
+            }
+        ),
+        ({"name": "Clara Melo", "age": 43, "email": "claramelo1982@42sp.org.br"}),
     ],
     ids=[
         "invalid_name",
@@ -74,8 +106,8 @@ def test_valid_account():
         "invalid_email",
         "no_email",
         "invalid_balance",
-        "no_balance"
-    ]
+        "no_balance",
+    ],
 )
 def test_invalid_account(request_json):
     """

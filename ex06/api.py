@@ -27,7 +27,7 @@ async def post(request: Request) -> None:
 def get_info():
     return {
         "now": datetime.now().isoformat(sep=" ", timespec="microseconds"),
-        "version": sys.version
+        "version": sys.version,
     }
 
 

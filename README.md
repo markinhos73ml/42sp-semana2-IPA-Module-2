@@ -71,3 +71,12 @@ Resultado esperado:<br>
 ## Ex06
 Para executar o pytest:<br>
 `pytest . -v`<br><br>
+
+## Ex07
+
+Criar a imagem docker:<br>
+`docker build -t api .`<br>
+Depois rodar a imagem criada:<br>
+`docker run --rm -d -p 8000:8000 api`<br>
+
+Acessar http://localhost:8000/docs

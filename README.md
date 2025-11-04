@@ -33,7 +33,7 @@ Para executar o pytest:<br>
 `pytest . -v'`<br><br>
 Para executar a aplicação:<br>
 `uvicorn api:app`<br>
-Testar os endpoint via http://127.0.0.1:8000/docs:<br>
+Testar os endpoint via http://127.0.0.1:8000/docs<br>
 GET /: Retorne 200 OK com uma mensagem como<br>
 {
 "message": "Bem-vindo à minha API!"

@@ -1,4 +1,4 @@
-## ~/virtual_env/bin/activate # Ativa (Linux)
+## source ~/virtual_env/bin/activate # Ativa (Linux)
 
 ## Para melhor visualização deste arquivo instale a extensão README Markdown Viewer
 
@@ -36,42 +36,34 @@ Para executar a aplicação:<br>
 Testar os endpoint via http://127.0.0.1:8000/docs<br>
 GET /<br>
 Retorna 200 OK com uma mensagem como<br>
-"message": "Bem-vindo à minha API!"<br><br>
+"message": "Bem-vindo à minha API!"<br>
 Abra outro terminal e digite:<br>
-curl -X 'GET' \
-  'http://127.0.0.1:8000/' \
-  -H 'accept: application/json'<br><br>
+curl -X 'GET' 'http://127.0.0.1:8000/' -H 'accept: application/json'<br>
+
 Resultado esperado:<br>
-{"message":"Bem-vindo à minha API!"}<br>
+{"message":"Bem-vindo à minha API!"}<br><br>
 
 POST /<br>
- Se houverem dados json no corpo, retorne código 201.<br><br>
+ Se houverem dados json no corpo, retorne código 201.<br>
 No outro terminal digite:<br>
-curl -X 'POST' \
-    'http://127.0.0.1:8000/' \
-    -H 'accept: application/json' \
-    -d '{"teste":"teste"}'
-<br><br>
+curl -X 'POST' 'http://127.0.0.1:8000/' -H 'accept: application/json' -d '{"teste":"teste"}'
+<br>
 Resultado esperado no primeiro terminal:<br>
 POST / HTTP/1.1" 201 Created<br>
 
-
 POST /<br>
- Se não houverem dados ou não estiverem em um formato json válido, retorne o código 400.<br><br>
+ Se não houverem dados ou não estiverem em um formato json válido, retorne o código 400.<br>
 No outro terminal digite:<br>
-curl -X 'POST' \
-  'http://127.0.0.1:8000/' \
-  -H 'accept: application/json' \
-  -d ''<br><br>
+curl -X 'POST' 'http://127.0.0.1:8000/' -H 'accept: application/json' -d ''<br>
 Resultado esperado:<br>
 {"detail":"Invalid or empty JSON body"}<br>
+Resultado esperado no primeiro terminal:<br>
+POST / HTTP/1.1" 400 Bad Request<br><br>
 
 GET /info<br>
- Deve retornar o código 200, retornando um json com a hora atual e informações da versão do python sendo utilizada:<br><br>
+ Deve retornar o código 200, retornando um json com a hora atual e informações da versão do python sendo utilizada:<br>
 No outro terminal digite:<br>
-curl -X 'GET' \
-     'http://127.0.0.1:8000/info' \
-     -H 'accept: application/json'<br><br>
+curl -X 'GET' 'http://127.0.0.1:8000/info' -H 'accept: application/json'<br>
 Resultado esperado:<br>
 {"now":"2025-11-04 16:13:27.452969","version":"3.10.12 (main, Aug 15 2025, 14:32:43) [GCC 11.4.0]"}<br>
 <br>

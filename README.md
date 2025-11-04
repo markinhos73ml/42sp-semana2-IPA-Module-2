@@ -23,7 +23,7 @@ Para executar a aplicação:<br>
 1. Abra o navegador na URL http://127.0.0.1:8000/ e realize algumas conversões.<br>
 2. Digitar ’NDIK’ e clicar em Decode, o HTML exibirá ’42’.<br>
 3. Digitar 'Hello word' e clicar em Encode, o HTML exibirá ’SGVsbG8gd29yZA==’<br>
-4. Digitar 'aaaaaaa$$$$' e clicar em Decode, o HTML exibirá a mensagem de erro ’Error 422: Failed to convert to base64’<br><br>
-Para sair digite: <>CTRL+C><br>
+4. Digitar 'aaaaaaa$$$$' e clicar em Decode, o HTML exibirá a mensagem de erro ’Error 422: Failed to convert to base64’<br>
+5. Para sair digite: <CTRL+C><br>
 ## Ex05
 

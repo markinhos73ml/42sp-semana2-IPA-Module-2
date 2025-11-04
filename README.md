@@ -1,5 +1,7 @@
 ## ~/virtual_env/bin/activate # Ativa (Linux)
 
+## Para melhor visualização deste arquivo instale a extensão README Markdown Viewer
+
 ## Ex01
 Utilizar o comando:<br>`python3 do_HTTP.py`<br>
 
@@ -25,5 +27,23 @@ Para executar a aplicação:<br>
 3. Digitar 'Hello word' e clicar em Encode, o HTML exibirá ’SGVsbG8gd29yZA==’<br>
 4. Digitar 'aaaaaaa$$$$' e clicar em Decode, o HTML exibirá a mensagem de erro ’Error 422: Failed to convert to base64’<br>
 5. Para sair digite: <CTRL+C><br>
-## Ex05
 
+## Ex05
+Para executar o pytest:<br>
+`pytest . -v'`<br><br>
+Para executar a aplicação:<br>
+`uvicorn api:app`<br>
+Testar os endpoint via http://127.0.0.1:8000/docs:<br>
+GET /: Retorne 200 OK com uma mensagem como<br>
+{
+"message": "Bem-vindo à minha API!"
+}
+POST /: Se houverem dados json no corpo, retorne código 201.<br
+POST /: Se não houverem dados ou não estiverem em um formato json válido,
+retorne o código 400.<br
+GET /info: Deve retornar o código 200, retornando um json com a hora atual e
+informações da versão do python sendo utilizada:<br
+{
+"now": "2025-05-17 17:04:43.984735"
+"version": "3.13.3 (main, Apr 8 2025, 13:54:08) [Clang 16.0.0 (clang-1600.0.26.6)]"
+}

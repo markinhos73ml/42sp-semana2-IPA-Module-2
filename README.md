@@ -16,17 +16,14 @@ Utilizar os comandos:<br>
 Error: ConnectError
 
 ## Ex04
+Para executar o pytest:<br>
+`pytest . -v'`<br>
 Para executar a aplicação:<br>
 `uvicorn converter:app --reload --reload-include 'static/*.html'`<br>
 1. Abra o navegador na URL http://127.0.0.1:8000/ e realize algumas conversões.<br>
-2. Agora começa o trabalho real. Sua missão é acrescentar mais uma rota na aplicação,
-para decodificar os caracteres, usando o mesmo formato de saída da rota "/encode".<br>
-A nova rota usará o caminho "/decode". Exemplo, se a consulta for para decodificar
-a string ’NDIK’, o HTML exibirá ’42’.<br>
-3. Em caso de erro de conversão, seu código deverá levantar uma exceção HTTPException
-com o status_code 422. Importe este tipo de exceção diretamente da biblioteca
-fastapi.<br>
-4. Você deve criar ao menos um teste para sua nova rota<br>
+2. Digitar ’NDIK’ e clicar em Decode, o HTML exibirá ’42’.<br>
+3. Digitar 'Hello word' e clicar em Encode, o HTML exibirá ’SGVsbG8gd29yZA==’<br>
+4. Digitar 'aaaaaaa$$$$' e clicar em Decode, o HTML exibirá a mensagem de erro ’Error 422: Failed to convert to base64’<br>
 
 ## Ex05
 

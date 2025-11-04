@@ -68,9 +68,10 @@ Resultado esperado:<br>
 
 GET /info<br>
  Deve retornar o código 200, retornando um json com a hora atual e informações da versão do python sendo utilizada:<br><br>
+No outro terminal digite:<br>
+curl -X 'GET' \
+     'http://127.0.0.1:8000/info' \
+     -H 'accept: application/json'<br><br>
 Resultado esperado:<br>
-{<br>
-"now": "2025-05-17 17:04:43.984735"<br>
-"version": "3.13.3 (main, Apr 8 2025, 13:54:08) [Clang 16.0.0 (clang-1600.0.26.6)]"<br>
-}<br><br>
-
+{"now":"2025-11-04 16:13:27.452969","version":"3.10.12 (main, Aug 15 2025, 14:32:43) [GCC 11.4.0]"}<br>
+<br>

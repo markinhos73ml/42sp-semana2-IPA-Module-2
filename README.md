@@ -75,3 +75,7 @@ curl -X 'GET' \
 Resultado esperado:<br>
 {"now":"2025-11-04 16:13:27.452969","version":"3.10.12 (main, Aug 15 2025, 14:32:43) [GCC 11.4.0]"}<br>
 <br>
+
+## Ex06
+Para executar o pytest:<br>
+`pytest . -v`<br><br>
